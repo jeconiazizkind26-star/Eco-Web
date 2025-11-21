@@ -1,0 +1,727 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    /* Tema Warna */
+    --primary-green: #28a745; 
+    --primary-dark: #1e7e34; /* Warna hijau gelap untuk hover */
+    --accent-blue: #007bff; 
+    --bg-light: #f7f9fc; 
+    --bg-white: #ffffff; 
+    --text-dark: #343a40; 
+    --text-secondary: #6c757d; 
+    --shadow-subtle: 0 6px 15px rgba(0, 0, 0, 0.08);
+    
+    /* Spasi Konsisten */
+    --space-xs: 8px; 
+    --space-sm: 15px; 
+    --space-md: 25px; 
+    --space-lg: 35px; 
+    
+    --transition-duration: 0.4s;
+}
+
+/* BASE & FONT */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.65;
+    color: var(--text-dark);
+    background-color: var(--bg-light); 
+}
+
+/* PENTING: Mengelola tampilan utama */
+.app-screen {
+    width: 100%;
+    min-height: 100vh;
+    display: block; 
+}
+.hidden { display: none !important; }
+
+/* --- ANIMASI TRANSISI LAYAR --- */
+.app-page {
+    /* Posisi Absolute untuk Transisi Tanpa Mengganggu Layout */
+    position: absolute; 
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out; /* Animasi Fade */
+    z-index: 1; /* Halaman yang tidak aktif di bawah */
+    padding-top: var(--space-xs); 
+}
+
+/* Halaman yang aktif di atas di atas dan terlihat */
+.app-page.active {
+    opacity: 1;
+    position: relative; /* Kembali ke posisi normal agar konten terlihat */
+    z-index: 10; /* Halaman aktif di atas */
+}
+/* ------------------------------------- */
+
+/* --- Login Page Styling --- */
+.login-page-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--bg-light);
+}
+.login-container {
+    width: 380px;
+    max-width: 90%;
+    text-align: center;
+    padding: var(--space-lg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+.description-text-small {
+    color: var(--text-secondary);
+    font-size: 0.9em;
+    margin-bottom: var(--space-md);
+}
+.full-width {
+    width: 100%;
+}
+.register-link {
+    margin-top: var(--space-md);
+    font-size: 0.9em;
+}
+.register-link a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+/* -------------------------- */
+
+
+/* GENERAL DASHBOARD STYLES */
+.content-wrapper {
+    max-width: 1200px; 
+    margin: var(--space-md) auto; 
+    padding: 0 var(--space-sm); 
+    min-height: 75vh;
+    position: relative;
+}
+
+/* HEADER FIX & NAVIGASI */
+header {
+    display: flex; 
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--primary-green);
+    color: var(--bg-white);
+    padding: 10px var(--space-md);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); 
+    z-index: 500;
+}
+.logo { display: flex; align-items: center; gap: 8px; font-size: 1.5em; font-weight: 700; }
+header nav { margin-right: auto; }
+header nav ul { list-style: none; padding: 0; margin: 0; display: flex; align-items: center; gap: 5px; margin-left: var(--space-md); }
+/* Link Navigasi */
+.nav-link { 
+    padding: 8px 12px; 
+    color: var(--bg-white); 
+    text-decoration: none; 
+    font-weight: 500; 
+    display: flex; 
+    align-items: center; 
+    gap: 5px; 
+    transition: background-color 0.2s; 
+}
+.nav-link:hover, .nav-link.active { 
+    background-color: var(--primary-dark); 
+    border-radius: 5px; 
+}
+.nav-link i {
+    font-size: 1.1em; 
+}
+
+
+/* DROPDOWN PROFIL */
+.profile-dropdown {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    margin-left: var(--space-sm);
+}
+.profile-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+.profile-name:hover {
+    background-color: var(--primary-dark);
+}
+.dropdown-arrow {
+    font-size: 0.7em;
+    margin-left: 5px;
+    transition: transform 0.2s;
+}
+.profile-dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: var(--bg-white);
+    min-width: 180px;
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 5px 0;
+}
+.profile-dropdown:hover .dropdown-content {
+    display: block;
+}
+.dropdown-item {
+    color: var(--text-dark);
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.dropdown-item i {
+    margin-right: 8px;
+    color: var(--primary-dark); 
+}
+.dropdown-item:hover {
+    background-color: var(--bg-light);
+}
+.logout-link {
+    border-top: 1px solid #eee;
+    color: #dc3545; 
+    font-weight: 600;
+}
+.logout-link i {
+    color: #dc3545;
+}
+.logout-link:hover {
+    background-color: #f8d7da; 
+}
+.profile-name i.fa-user-circle {
+    font-size: 1.2em;
+}
+
+/* TYPOGRAPHY & CARDS */
+.title-primary {
+    color: var(--primary-dark); font-weight: 700; font-size: 2.2em; margin-bottom: var(--space-xs); 
+}
+.title-secondary {
+    color: var(--primary-green); font-weight: 600; font-size: 1.3em; margin-bottom: var(--space-xs); 
+}
+.card-stable {
+    background-color: var(--bg-white); 
+    border: 1px solid rgba(230, 230, 230, 0.5); 
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    padding: var(--space-sm); 
+}
+.card-stable:hover {
+    box-shadow: var(--shadow-subtle); 
+    transform: translateY(-5px); 
+}
+.title-primary-sm {
+    color: var(--primary-dark); font-weight: 700; font-size: 1.4em; margin-bottom: 5px; 
+}
+
+/* QUICK ACCESS GRID & IG LINK */
+.quick-access-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    gap: var(--space-sm); 
+    margin-top: var(--space-sm); 
+    margin-bottom: var(--space-md);
+    text-align: center; 
+}
+.quick-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-decoration: none;
+    min-height: 180px;
+}
+.icon-primary { color: var(--primary-green); font-size: 2.2em; }
+.card-desc { color: var(--text-secondary); font-size: 0.9em; margin-top: 5px; }
+.quick-card.social-link {
+    background-color: #e9ecef; 
+    border-color: #ced4da;
+}
+.quick-card.social-link h4 {
+    color: #833AB4; /* Warna khas Instagram/Social */
+}
+.quick-card.social-link .icon-primary {
+    color: #833AB4; 
+}
+
+/* INPUTS & BUTTONS */
+.input-group {
+    margin-bottom: var(--space-sm);
+    text-align: left;
+}
+.input-group label {
+    display: block; margin-bottom: 5px; font-size: 0.9em; font-weight: 600;
+}
+.classic-input {
+    width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box;
+    background-color: var(--bg-light); 
+}
+textarea.classic-input {
+    resize: vertical;
+}
+.btn {
+    padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;
+    font-weight: 600; transition: background-color 0.2s; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+}
+/* Efek Hover untuk Tombol Umum */
+.btn:hover {
+    filter: brightness(1.1); /* Sedikit lebih cerah saat hover (fallback) */
+}
+.primary-btn { 
+    background-color: var(--primary-green); 
+    color: var(--bg-white); 
+}
+.primary-btn:hover { 
+    background-color: var(--primary-dark); /* Warna hijau gelap saat hover */
+}
+.secondary-btn { 
+    background-color: var(--text-secondary); 
+    color: var(--bg-white); 
+}
+.secondary-btn:hover {
+    background-color: #5a6268; /* Warna abu gelap saat hover */
+}
+.accent-btn { background-color: #ffc107; color: var(--text-dark); }
+.accent-btn:hover { background-color: #e0a800; }
+.danger-btn { background-color: #dc3545; color: var(--bg-white); }
+.danger-btn:hover { background-color: #c82333; }
+
+/* Tombol Peta Khusus: Dapatkan Simulasi Rute (Perbaikan Tata Letak) */
+.full-width-padded {
+    /* Menggunakan 90% lebar agar ada padding visual internal 5% kiri dan kanan */
+    width: 90%; 
+    margin-top: var(--space-sm); 
+    margin-left: 5%; 
+    margin-right: 5%;
+}
+
+/* Indikator Loading Rute */
+.loading-indicator {
+    margin: var(--space-sm) 5%;
+    padding: 10px;
+    background-color: #e9f7ef; /* Light green background */
+    color: var(--primary-dark);
+    border-radius: 8px;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-align: center;
+}
+.fa-spin {
+    margin-right: 5px;
+}
+/* ------------------------------------------------------ */
+
+
+/* MODAL FIX */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); 
+    justify-content: center; 
+    align-items: center; 
+}
+.modal-content {
+    background-color: var(--bg-white);
+    padding: var(--space-md);
+    max-width: 500px; width: 90%; border-radius: 12px; position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+}
+.close-btn {
+    position: absolute; top: 10px; right: 15px; cursor: pointer;
+    font-size: 28px; color: #aaa; line-height: 1;
+}
+
+/* --- GAYA KHUSUS HALAMAN KOMUNITAS --- */
+.community-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kartu sejajar */
+    gap: var(--space-md);
+}
+
+.ig-profile-card {
+    padding: var(--space-sm);
+    text-align: center;
+}
+
+.instagram-feed-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 kolom untuk foto */
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.ig-post-mock {
+    width: 100%;
+    /* Membuat rasio aspek 1:1 */
+    padding-bottom: 100%; 
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.ig-post-mock img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.ig-post-mock:hover img {
+    transform: scale(1.05);
+}
+/* --------------------------------------------------------- */
+
+
+/* --- Gaya untuk PETA (LEBAR KOLOM 300px) --- */
+.map-layout {
+    display: grid;
+    /* Lebar panel kontrol (kiri) 300px */
+    grid-template-columns: 300px 1fr; 
+    gap: var(--space-md);
+    min-height: 500px;
+}
+
+/* Perbaikan untuk merapikan semua elemen di panel kontrol peta */
+.map-controls-panel {
+    padding: var(--space-sm) 0; /* Padding vertikal 15px, horizontal 0 */
+    background-color: var(--bg-white);
+    border-radius: 8px;
+    text-align: center; 
+}
+/* Pastikan input filter memiliki margin/padding yang sama dengan tombol di bawahnya */
+.map-controls-panel .classic-input {
+    width: 90%; 
+    margin-left: 5%;
+    margin-right: 5%;
+    text-align: left; 
+}
+
+
+.location-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-sm);
+    padding: 0;
+}
+.location-card {
+    background-color: var(--bg-white);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+.location-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Highlight Kartu Terbaik */
+.location-card.best-match {
+    border: 3px solid #ffc107; /* Border kuning untuk highlight */
+    box-shadow: 0 8px 20px rgba(255, 193, 7, 0.3);
+    position: relative;
+    transform: scale(1.02); /* Sedikit membesar */
+}
+.best-match::before {
+    content: '⭐ TERDEKAT';
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #ffc107;
+    color: var(--text-dark);
+    padding: 5px 10px;
+    font-size: 0.75em;
+    font-weight: 700;
+    border-bottom-left-radius: 8px;
+    z-index: 10;
+}
+/* --------------------------------------------------------- */
+
+/* GAYA GAMBAR PETA */
+.map-results-image {
+    width: 100%;
+    height: 150px; 
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+.location-card h4 {
+    margin: 10px var(--space-sm) 5px;
+    color: var(--primary-dark);
+}
+.location-card p {
+    margin: 0 var(--space-sm) 10px;
+    font-size: 0.9em;
+}
+
+/* Kontainer Tombol Lihat Lokasi */
+.location-card .btn-container {
+    padding: 0 var(--space-sm) var(--space-sm);
+    margin-top: auto; 
+    text-align: center; 
+}
+
+.location-card .btn-container .btn {
+    width: 80%; 
+    max-width: 180px; 
+    margin: 0 auto; 
+    display: block;
+    padding: 8px 12px; 
+}
+
+/* END PETA STYLES */
+
+/* --- GAYA KHUSUS EDUKASI --- */
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dua kolom sejajar */
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+/* Quiz Card Styles */
+.quiz-card {
+    padding: var(--space-md);
+}
+.quiz-area {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: var(--bg-light);
+    border-radius: 8px;
+}
+.question-text {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.quiz-option-btn {
+    text-align: left;
+    background-color: #e9ecef;
+    color: var(--text-dark);
+    border: 1px solid #ced4da;
+    padding: 10px;
+}
+.quiz-option-btn:hover:not(:disabled) {
+    background-color: #dee2e6;
+}
+.quiz-option-btn.selected {
+    border: 2px solid var(--accent-blue);
+    background-color: #cce5ff;
+}
+.quiz-option-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* Feedback Quiz */
+.quiz-message {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+.quiz-message.correct {
+    background-color: #d4edda;
+    color: #155724;
+}
+.quiz-message.incorrect {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Challenge Card Styles */
+.challenge-card {
+    padding: var(--space-md);
+}
+.challenge-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+.challenge-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95em;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.challenge-list li:hover {
+    background-color: var(--bg-light);
+}
+.challenge-list li i {
+    color: var(--text-secondary);
+    font-size: 1.2em;
+}
+.challenge-list li.completed i.far.fa-square {
+    color: var(--primary-green);
+    content: '\f14a'; /* Font Awesome check square */
+    font-weight: 900;
+}
+.challenge-list li.completed i {
+    color: var(--primary-green);
+    content: '\f14a';
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+.challenge-list li:last-child {
+    border-bottom: none;
+    margin-bottom: 15px;
+}
+
+/* --- Gaya untuk Daftar Laporan --- */
+.list-report-container {
+    padding-bottom: var(--space-md);
+}
+
+.report-list-wrapper {
+    display: grid;
+    gap: var(--space-sm);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    margin-top: 15px;
+}
+
+.report-item-card {
+    background-color: var(--bg-white);
+    border-left: 5px solid var(--primary-green);
+    border-radius: 8px;
+    padding: var(--space-sm);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: relative; 
+}
+
+.report-item-card h4 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.report-meta {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.report-status {
+    font-weight: 700;
+    color: #856404; 
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: #fff3cd;
+    font-size: 0.8em;
+    margin-bottom: 10px;
+}
+
+.status-completed {
+    color: #155724; 
+    background-color: #d4edda; 
+}
+
+/* Gaya Tombol Hapus Laporan */
+.delete-report-btn {
+    font-size: 0.8em;
+    padding: 5px 10px;
+    margin-top: 5px;
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 10px var(--space-sm);
+    }
+    header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 10px;
+        margin-left: 0;
+    }
+    .nav-link {
+        padding: 6px 8px;
+        font-size: 0.9em;
+    }
+    .logo h1 {
+        font-size: 1.2em;
+    }
+    .account-control {
+        margin-top: 10px;
+    }
+    
+    /* PETA LAYOUT */
+    .map-layout {
+        /* Kolom penuh untuk panel kontrol dan daftar lokasi */
+        grid-template-columns: 1fr; 
+        min-height: auto;
+    }
+    .map-controls-panel {
+        padding: var(--space-sm);
+        margin-bottom: var(--space-sm);
+    }
+    .full-width-padded {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .map-controls-panel .classic-input {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+    .location-list {
+         /* Memastikan kartu lokasi responsif */
+        grid-template-columns: 1fr; 
+    }
+    
+    .quick-access-grid, .education-grid, .community-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .instagram-feed-grid {
+        /* Kembali ke 3 kolom di perangkat kecil */
+        grid-template-columns: repeat(3, 1fr); 
+    }
+}
+
+@media (max-width: 500px) {
+    .instagram-feed-grid {
+        /* 2 Kolom untuk tampilan yang sangat kecil */
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}

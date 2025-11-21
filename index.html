@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eco-Web V12.0.0: Local Storage Database</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <div id="login-screen" class="app-screen">
+        <div class="login-page-wrapper">
+            <div class="login-container card-stable">
+                <h2 class="title-primary"><i class="fas fa-leaf"></i> Eco-Web Login</h2>
+                <p class="description-text-small">Masuk untuk mengakses portal keberlanjutan Anda.</p>
+                
+                <form id="login-form-entry">
+                    <div class="input-group">
+                        <label for="username-entry">Username (Contoh: user123)</label>
+                        <input type="text" id="username-entry" required class="classic-input">
+                    </div>
+                    <div class="input-group">
+                        <label for="password-entry">Password (Contoh: 123)</label>
+                        <input type="password" id="password-entry" required class="classic-input">
+                    </div>
+                    
+                    <button type="submit" class="btn primary-btn full-width"><i class="fas fa-sign-in-alt"></i> Masuk</button>
+                </form>
+                
+                <p class="register-link">
+                    Belum punya akun? <a href="#">Daftar Akun Baru (Simulasi)</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-wrapper" class="app-screen hidden">
+        
+        <header>
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Eco-Web</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-target="home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#" data-target="map-page" class="nav-link"><i class="fas fa-map-marked-alt"></i> Peta Sampah</a></li>
+                    <li><a href="#" data-target="calculator-page" class="nav-link"><i class="fas fa-calculator"></i> Karbon Tracker</a></li>
+                    <li><a href="#" data-target="community-page" class="nav-link"><i class="fas fa-users"></i> Komunitas</a></li>
+                </ul>
+            </nav>
+            <div class="account-control">
+                <div id="profile-area" class="profile-dropdown">
+                    <span id="username-display" class="profile-name">
+                        <i class="fas fa-user-circle"></i> user123 
+                        <i class="fas fa-chevron-down dropdown-arrow"></i>
+                    </span>
+                    <div class="dropdown-content">
+                        <a href="#" id="view-profile-btn" class="dropdown-item"><i class="fas fa-medal"></i> Poin & Badge</a>
+                        <a href="#" id="logout-btn" class="dropdown-item logout-link"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            
+            <section id="home" class="app-page active" data-page="home">
+                <div class="hero-content module-frame">
+                    <h2 id="hero-title" class="title-primary">Selamat Datang di Portal Keberlanjutan Anda.</h2>
+                    <p class="description-text">Ambil peran Anda dalam menjaga lingkungan mulai hari ini.</p>
+                    <div class="quick-access-grid">
+                        <a href="#" class="quick-card card-stable" data-target="map-page">
+                            <i class="fas fa-map-marker-alt fa-2x icon-primary"></i><h4>Peta Poin Cerdas</h4><p class="card-desc">Temukan Bank Sampah terdekat.</p>
+                        </a>
+                        <a href="#" class="quick-card card-stable" data-target="calculator-page">
+                            <i class="fas fa-chart-line fa-2x icon-primary"></i><h4>Karbon Tracker</h4><p class="card-desc">Hitung jejak karbon pribadi Anda.</p>
+                        </a>
+                        <a href="#" class="quick-card card-stable" data-target="community-page">
+                            <i class="fas fa-clipboard-list fa-2x icon-primary"></i><h4>Aksi & Laporan</h4><p class="card-desc">Laporkan penumpukan sampah liar.</p>
+                        </a>
+                        <a href="https://www.instagram.com/daurulang.project" target="_blank" class="quick-card card-stable social-link">
+                            <i class="fab fa-instagram fa-2x icon-primary"></i>
+                            <h4>IG @daurulang.project</h4>
+                            <p class="card-desc">Cek informasi dan tips daur ulang terbaru!</p>
+                        </a>
+                    </div>
+                </div>
+                
+                <section id="education-center" class="wide-frame" style="margin-top: 25px;">
+                    <h3 class="title-secondary"><i class="fas fa-graduation-cap"></i> Pusat Edukasi & Aksi</h3>
+                    <div class="education-grid">
+                        
+                        <div class="quiz-card card-stable">
+                            <h4 class="title-primary-sm"><i class="fas fa-question-circle"></i> Eco-Quiz Harian</h4>
+                            <p>Uji pengetahuan daur ulang dan dapatkan poin!</p>
+                            <div id="quiz-question" class="quiz-area">
+                                <p class="question-text">...</p>
+                                <div id="quiz-options" class="quiz-options">
+                                    <button class="btn secondary-btn quiz-option-btn" data-answer="A">A. Opsi A</button>
+                                    <button class="btn secondary-btn quiz-option-btn" data-answer="B">B. Opsi B</button>
+                                    <button class="btn secondary-btn quiz-option-btn" data-answer="C">C. Opsi C</button>
+                                </div>
+                                <p id="quiz-result" class="quiz-message hidden"></p>
+                            </div>
+                        </div>
+
+                        <div class="challenge-card card-stable">
+                            <h4 class="title-primary-sm"><i class="fas fa-bolt"></i> Tantangan Aksi: 7 Hari Daur Ulang</h4>
+                            <p>Tingkatkan kebiasaan ramah lingkungan Anda selama seminggu!</p>
+                            <ul id="challenge-list" class="challenge-list">
+                                <li data-day="1"><i class="far fa-square"></i> Hari 1: Bawa Botol Minum Sendiri</li>
+                                <li data-day="2"><i class="far fa-square"></i> Hari 2: Pisahkan Sampah Kertas</li>
+                                <li data-day="3"><i class="far fa-square"></i> Hari 3: Tolak Kantong Plastik</li>
+                                <li data-day="4"><i class="far fa-square"></i> Hari 4: Matikan Lampu yang Tidak Digunakan</li>
+                                <li data-day="5"><i class="far fa-square"></i> Hari 5: Makan Tanpa Sisa</li>
+                                <li data-day="6"><i class="far fa-square"></i> Hari 6: Kumpulkan Minyak Jelantah</li>
+                                <li data-day="7"><i class="far fa-square"></i> Hari 7: Kunjungi Bank Sampah</li>
+                            </ul>
+                            <button id="claim-challenge-btn" class="btn primary-btn full-width" disabled><i class="fas fa-check"></i> Klaim Tantangan Selesai (Simulasi)</button>
+                        </div>
+
+                    </div>
+                </section>
+                
+                <div class="stats-overview wide-frame">
+                    <h3 class="title-secondary"><i class="fas fa-chart-bar"></i> Statistik Dampak Eco-Web Global</h3>
+                    <div class="stat-grid">
+                        <div class="stat-item card-stable"><h1>12,5K</h1><p>Sampah Terevaluasi</p></div>
+                        <div class="stat-item card-stable"><h1>3.5T</h1><p>Karbon Tersimpan (Kg $CO_2e$)</p></div>
+                        <div class="stat-item card-stable"><h1>450</h1><p>Poin Daur Ulang Aktif</p></div>
+                    </div>
+                </div>
+            </section>
+            
+
+            <section id="map-page" class="app-page hidden" data-page="map-page">
+                <div class="page-header-actions"><a href="#" class="btn secondary-btn back-to-lobby" data-target="home"><i class="fas fa-arrow-left"></i> Kembali</a></div>
+                <h2 class="section-title title-primary"><i class="fas fa-map-marked-alt"></i> Peta Poin Sampah Cerdas</h2>
+                <div class="module-frame map-layout card-frame-stable">
+                    <div class="map-controls-panel card-stable-light">
+                        <h3>Filter Lokasi</h3>
+                        <select id="waste-filter" class="classic-input">
+                            <option value="all">♻️ Semua Lokasi (5)</option>
+                            <option value="plastic">🗑️ Plastik & Kertas</option>
+                            <option value="e-waste">🔌 Limbah Elektronik (E-Waste)</option>
+                            <option value="oil">🧴 Minyak Jelantah</option>
+                            <option value="bank">🏦 Bank Sampah Umum</option>
+                        </select>
+                        <a href="#" class="btn primary-btn full-width-padded" id="rute-sim-btn"><i class="fas fa-route"></i> Dapatkan Simulasi Rute</a>
+                        
+                        <div id="rute-loading-indicator" class="loading-indicator hidden">
+                            <i class="fas fa-sync fa-spin"></i> Mencari rute terbaik...
+                        </div>
+                    </div>
+                    <div id="map-results" class="location-list"></div>
+                </div>
+            </section>
+            
+            <section id="calculator-page" class="app-page hidden" data-page="calculator-page">
+                <div class="page-header-actions"><a href="#" class="btn secondary-btn back-to-lobby" data-target="home"><i class="fas fa-arrow-left"></i> Kembali</a></div>
+                <h2 class="section-title title-primary"><i class="fas fa-calculator"></i> Kalkulator Jejak Karbon</h2>
+                <div class="module-frame calculator-layout card-frame-stable">
+                    <form id="carbon-calculator-form" class="calculator-form">
+                        <div class="input-group"><label for="transportasi">Transportasi Harian (km)</label><input type="number" id="transportasi" value="10" min="0" required class="classic-input"></div>
+                        <div class="input-group"><label for="listrik">Pemakaian Listrik Bulanan (kWh)</label><input type="number" id="listrik" value="200" min="0" required class="classic-input"></div>
+                        <div class="input-group"><label for="meat-servings">Konsumsi Daging (Porsi/minggu)</label><input type="number" id="meat-servings" value="3" min="0" max="15" required class="classic-input"></div>
+                        <button type="submit" class="btn primary-btn calculate-btn"><i class="fas fa-sync-alt"></i> Hitung Jejak Karbon</button>
+                    </form>
+                    <div id="carbon-result" class="result-box hidden card-result-stable">
+                        <h3 class="title-secondary">Hasil Jejak Karbon Bulanan Anda:</h3>
+                        <h1 id="carbon-value" class="result-value">...</h1>
+                        <p id="carbon-status" class="result-status">...</p>
+                        <div class="progress-container"><div id="carbon-progress" class="progress-bar" style="width: 48%;"></div></div>
+                        <p class="small-text advice-text"><i class="fas fa-lightbulb"></i> Saran Cepat: <span id="carbon-advice">...</span></p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="community-page" class="app-page hidden" data-page="community-page">
+                <div class="page-header-actions"><a href="#" class="btn secondary-btn back-to-lobby" data-target="home"><i class="fas fa-arrow-left"></i> Kembali</a></div>
+                <h2 class="section-title title-primary"><i class="fas fa-users"></i> Komunitas & Aksi Cepat</h2>
+                <div class="module-frame community-layout card-frame-stable">
+                    <div class="reporting-card card-stable">
+                        <h3 class="title-secondary"><i class="fas fa-exclamation-circle"></i> Laporkan Sampah Ilegal</h3>
+                        <button class="btn accent-btn full-width" data-modal="report-form"><i class="fas fa-camera"></i> Buat Laporan Baru</button>
+                    </div>
+                    
+                    <div class="ig-profile-card card-stable">
+                        <h3 class="title-secondary"><i class="fab fa-instagram"></i> Feed @daurulang.project</h3>
+                        <div id="instagram-feed-mock" class="instagram-feed-grid">
+                            </div>
+                        <a href="https://www.instagram.com/daurulang.project" target="_blank" class="btn secondary-btn full-width" style="margin-top:10px;">
+                            <i class="fas fa-external-link-alt"></i> Kunjungi Profil Lengkap
+                        </a>
+                    </div>
+                </div>
+
+                <div class="list-report-container wide-frame">
+                    <h3 class="title-secondary" style="margin-top: 20px;"><i class="fas fa-list-alt"></i> Laporan Aktivitas Saya</h3>
+                    <div id="user-reports-list" class="report-list-wrapper">
+                        <p class="text-secondary" id="no-reports-msg">Belum ada laporan yang dibuat.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer><p>© 2025 Eco-Web. Project Lingkungan Berbasis Data.</p></footer>
+
+        <div id="profile-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">×</span>
+                <h2 class="title-primary"><i class="fas fa-medal"></i> Profil & Penghargaan</h2>
+                
+                <div class="profile-avatar-section">
+                    <div class="avatar-display-large">
+                        <img id="profile-picture-modal" src="https://via.placeholder.com/150?text=Default+User" alt="Foto Profil" class="user-avatar-lg">
+                        <i class="fas fa-camera upload-icon"></i>
+                    </div>
+                    
+                    <input type="file" id="avatar-uploader" accept="image/*" style="display: none;">
+                    <button id="upload-btn-trigger" class="btn secondary-btn btn-sm" style="margin-top: 10px;"><i class="fas fa-upload"></i> Unggah Foto Profil</button>
+                    <p class="username-title">@<span id="username-profile-modal">user123</span></p>
+                </div>
+                
+                <div class="profile-details" style="margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px;">
+                    <p><strong>Poin Kontribusi:</strong> <span id="user-points" class="result-value-sm">550 Poin</span></p>
+                    <div class="progress-container badge-progress">
+                        <p>Menuju Badge Silver (1000 Poin)</p>
+                        <div id="badge-progress-bar" class="progress-bar" style="width: 55%;"></div>
+                    </div>
+                    <h4 style="margin-top: 20px;">Badge yang Dimiliki:</h4>
+                    <div class="badges-display">
+                        <span class="badge bronze card-badge-stable"><i class="fas fa-certificate"></i> Bronze Recycler</span>
+                        <span class="badge karbon card-badge-stable"><i class="fas fa-bolt"></i> Low Carbon Hero</span>
+                    </div>
+                </div>
+                <button id="close-profile-btn" class="btn secondary-btn" style="margin-top: 20px;">Tutup</button>
+            </div>
+        </div>
+        
+        <div id="report-form-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">×</span>
+                <h2 class="title-primary"><i class="fas fa-camera"></i> Formulir Laporan Sampah Ilegal</h2>
+                
+                <form id="new-report-form">
+                    <div class="input-group">
+                        <label for="report-title">Judul Laporan</label>
+                        <input type="text" id="report-title" required class="classic-input" placeholder="Contoh: Sampah menumpuk di pinggir jalan X">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="report-description">Deskripsi Detail</label>
+                        <textarea id="report-description" rows="4" required class="classic-input" placeholder="Jelaskan kondisi, jenis sampah, dan dampak."></textarea>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="report-photo">Unggah Foto (Simulasi)</label>
+                        <input type="file" id="report-photo" accept="image/*" class="classic-input">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="report-location-mock">Lokasi (Simulasi)</label>
+                        <input type="text" id="report-location-mock" value="Lokasi GPS Terdeteksi Otomatis" disabled class="classic-input">
+                    </div>
+                    
+                    <button type="submit" class="btn primary-btn full-width" style="margin-top: 15px;"><i class="fas fa-paper-plane"></i> Kirim Laporan</button>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
